@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Дневник для Екатерины — Саша</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root { --bg:#f5f7fa; --card:#fff; --text:#212529; --accent:#0d6efd; --accent2:#26a69a; --border:#e0e4ea; }
+@media (prefers-color-scheme:dark){ :root{ --bg:#17181c; --card:#24262b; --text:#e4e6eb; --accent:#4db6ff; --accent2:#4db8ac; --border:#3a3d45; } }
+* { box-sizing:border-box; }
+body { margin:0; padding:0 0 30px; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; min-height:100vh; }
+header { padding:14px 16px 8px; }
+header h1 { font-size:22px; margin:0 0 4px; }
+header p { margin:0; font-size:14px; opacity:.75; }
+.tabs { display:flex; overflow-x:auto; border-bottom:1px solid var(--border); padding:0 6px;
+  position:sticky; top:0; background:var(--bg); z-index:5; }
+.tab { padding:11px 13px; white-space:nowrap; cursor:pointer; border-bottom:3px solid transparent;
+  font-size:14px; color:var(--text); user-select:none; }
+.tab.active { border-bottom-color:var(--accent); font-weight:700; }
+.tab-content { display:none; padding:14px 16px; }
+.tab-content.active { display:block; }
+.btn { padding:9px 14px; margin:3px 3px 3px 0; border:none; border-radius:10px; background:var(--card);
+  box-shadow:0 1px 3px rgba(0,0,0,.12); cursor:pointer; font-size:14px; color:var(--text); }
+.btn:active { transform:scale(.97); }
+.btn-primary { background:var(--accent); color:#fff; }
+.card { background:var(--card); border-radius:12px; padding:12px 14px; margin:10px 0;
+  box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.entry { display:flex; align-items:center; gap:8px; background:var(--card); padding:8px 10px;
+  margin:6px 0; border-radius:10px; font-size:14px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+.entry .del { margin-left:auto; cursor:pointer; opacity:.45; font-size:16px; }
+.entry .del:hover { opacity:1; }
+input[type=text], input[type=number], input[type=date], textarea, select {
+  width:100%; padding:9px 10px; margin:5px 0; border:1px solid var(--border); border-radius:8px;
+  background:var(--card); color:var(--text); font-size:14px; }
+.hint { background:var(--card); border-left:4px solid var(--accent2); border-radius:8px;
+  padding:10px 12px; margin:10px 0; font-size:14px; }
+.warn { background:var(--card); border-left:4px solid #ef5350; border-radius:8px;
+  padding:10px 12px; margin:10px 0; font-size:14px; }
+.bchart { padding:6px 0; }
+.bars { display:flex; align-items:flex-end; gap:6px; height:150px; border-bottom:1px solid var(--border); }
+.barcol { flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; }
+.bar { width:70%; max-width:34px; border-radius:6px 6px 0 0; min-height:2px; }
+.barval { font-size:11px; opacity:.8; margin-bottom:2px; }
+.barlbl { font-size:11px; opacity:.7; padding-top:4px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { border:1px solid var(--border); padding:6px 8px; text-align:left; }
+th { background:rgba(128,128,128,.12); }
+.vacc-hl { background:rgba(255,193,7,.25); font-weight:600; }
+.moodrow { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+.smiley { font-size:26px; cursor:pointer; padding:4px; border-radius:8px; border:2px solid transparent; }
+.smiley.sel { border-color:var(--accent); background:rgba(13,110,253,.1); }
+.small { font-size:13px; opacity:.7; }
+.recipe-card h3 { margin:0 0 6px; font-size:16px; }
+.footer { text-align:center; padding:16px; font-size:13px; opacity:.6; }
+.flex { display:flex; flex-wrap:wrap; gap:2px; }
+h2 { font-size:18px; margin:14px 0 8px; }
+h3 { font-size:16px; margin:14px 0 6px; }
+ul { padding-left:20px; }
+li { margin:4px 0; font-size:14px; }
+li.hl18 { font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="app-title">Дневник для Екатерины</h1>
+  <p id="child-info">Саша, 1 год 6 месяцев</p>
+</header>
+
+<div class="tabs">
+  <div class="tab active" data-tab="day" onclick="switchTab('day')">День</div>
+  <div class="tab" data-tab="stats" onclick="switchTab('stats')">Статистика</div>
+  <div class="tab" data-tab="routine" onclick="switchTab('routine')">Распорядок</div>
+  <div class="tab" data-tab="health" onclick="switchTab('health')">Здоровье</div>
+  <div class="tab" data-tab="menu" onclick="switchTab('menu')">Меню</div>
+  <div class="tab" data-tab="tips" onclick="switchTab('tips')">Советы</div>
+  <div class="tab" data-tab="recipes" onclick="switchTab('recipes')">Рецепты</div>
+  <div class="tab" data-tab="clothing" onclick="switchTab('clothing')">Одежда</div>
+  <div class="tab" data-tab="games" onclick="switchTab('games')">Игры</div>
+  <div class="tab" data-tab="settings" onclick="switchTab('settings')">Настройки</div>
+</div>
+
+<!-- ================= ДЕНЬ ================= -->
+<div id="tab-day" class="tab-content active">
+  <div class="flex">
+    <button class="btn btn-primary" onclick="addFeeding()">Кормление</button>
+    <button class="btn" onclick="addDiaperPee()">Пописал</button>
+    <button class="btn" onclick="addDiaperPoop()">Покакал</button>
+    <button class="btn" id="sleep-btn" onclick="toggleSleep()">Сон</button>
+    <button class="btn" onclick="addSimple('walk')">Прогулка</button>
+    <button class="btn" onclick="addSimple('bath')">Купание</button>
+    <button class="btn" onclick="addMed()">Лекарство</button>
+    <button class="btn" onclick="addNote()">Заметка</button>
+  </div>
+
+  <div class="card">
+    <b>Настроение:</b>
+    <div class="moodrow">
+      <span class="smiley" id="m-happy" onclick="setMood('happy')">😊</span>
+      <span class="smiley" id="m-calm" onclick="setMood('calm')">🙂</span>
+      <span class="smiley" id="m-sad" onclick="setMood('sad')">😢</span>
+      <span class="smiley" id="m-sleepy" onclick="setMood('sleepy')">😴</span>
+      <span class="smiley" id="m-sick" onclick="setMood('sick')">🤒</span>
+      <span class="smiley" id="m-angry" onclick="setMood('angry')">😠</span>
+    </div>
+    <div id="mood-hint" class="hint" style="display:none;"></div>
+  </div>
+
+  <div id="sleep-status" class="small" style="margin:8px 0;"></div>
+  <div id="last-feeding" class="small" style="margin:8px 0;"></div>
+
+  <h3>Записи за сегодня</h3>
+  <div id="today-list"></div>
+
+  <h3>Все записи</h3>
+  <div id="all-entries"></div>
+</div>
+
+<!-- ================= СТАТИСТИКА ================= -->
+<div id="tab-stats" class="tab-content">
+  <div class="small" style="margin-bottom:10px;">Графики за последние 7 дней.</div>
+  <div id="chart-sleep"></div>
+  <div id="chart-feed"></div>
+  <div id="chart-pee"></div>
+  <div id="chart-poop"></div>
+  <div id="chart-walk"></div>
+  <div id="chart-mood"></div>
+  <div id="mood-summary" class="card"></div>
+  <div id="poop-warning" class="warn" style="display:none;"></div>
+  <h3>Таблица по дням</h3>
+  <div id="stats-table" style="overflow-x:auto;"></div>
+</div>
+
+<!-- ================= РАСПОРЯДОК ================= -->
+<div id="tab-routine" class="tab-content">
+  <h2>Распорядок дня</h2>
+  <div class="small">Отмечай галочками выполненное — внизу процент за сегодня.</div>
+  <table>
+    <thead><tr><th>Время</th><th>Дело</th><th>Готово</th><th></th></tr></thead>
+    <tbody id="routine-body"></tbody>
+  </table>
+  <p id="routine-percent" style="font-size:15px; font-weight:600;"></p>
+  <h3>Добавить пункт</h3>
+  <input type="text" id="routine-time" placeholder="Время (например 19:30)">
+  <input type="text" id="routine-text" placeholder="Дело (например: ужин и сказка)">
+  <button class="btn btn-primary" onclick="addRoutineItem()">Добавить</button>
+</div>
+
+<!-- ================= ЗДОРОВЬЕ ================= -->
+<div id="tab-health" class="tab-content">
+  <h2>Здоровье</h2>
+  <h3>Календарь прививок</h3>
+  <div class="small">Отмечай сделанные. Строка «18 месяцев» подсвечена — ближайшая по возрасту.</div>
+  <div id="vaccines-list"></div>
+
+  <h3>Температура</h3>
+  <div class="flex" style="align-items:center;">
+    <input type="number" id="temp-val" step="0.1" placeholder="36.6" style="width:120px; margin:0;">
+    <button class="btn" onclick="addTemp()">Добавить</button>
+  </div>
+  <div id="temp-list" style="margin-top:8px;"></div>
+  <div id="temp-warn" class="warn" style="display:none;"></div>
+
+  <h3>Рост и вес</h3>
+  <div class="flex" style="align-items:center;">
+    <input type="number" id="hw-h" placeholder="Рост, см" style="width:110px; margin:0;">
+    <input type="number" id="hw-w" placeholder="Вес, кг" style="width:110px; margin:0;">
+    <button class="btn" onclick="addHW()">Добавить</button>
+  </div>
+  <div id="hw-list" style="margin-top:8px;"></div>
+
+  <h3>Когда срочно к врачу</h3>
+  <ul>
+    <li>Температура выше 39 °C и не сбивается.</li>
+    <li>Судороги, сильная вялость, ребёнка трудно разбудить.</li>
+    <li>Чёрный («дёгтеобразный») стул или явная кровь в стуле.</li>
+    <li>Отказ от питья, рвота и жидкий стул несколько часов подряд.</li>
+    <li>Сыпь, которая не бледнеет при надавливании.</li>
+    <li>Затруднённое дыхание, синева губ.</li>
+  </ul>
+</div>
+
+<!-- ================= МЕНЮ ================= -->
+<div id="tab-menu" class="tab-content">
+  <h2>Питание: что ел сегодня</h2>
+  <input type="text" id="menu-input" placeholder="Например: овсянка с яблоком, грудь, йогурт">
+  <button class="btn btn-primary" onclick="addMenuItem()">Добавить</button>
+  <div id="menu-list" style="margin-top:10px;"></div>
+  <h3>Ориентир по питанию в 1,5 года</h3>
+  <ul>
+    <li>4–5 приёмов пищи в день, последний — за час-полтора до сна.</li>
+    <li>Целое коровье молоко — можно как напиток с 1 года.</li>
+    <li>Мёд — только после 1 года и понемногу.</li>
+    <li>Цельные орехи и виноград — нельзя (риск вдавливания), только измельчённые.</li>
+    <li>Вода в свободном доступе весь день.</li>
+  </ul>
+</div>
+
+<!-- ================= СОВЕТЫ ================= -->
+<div id="tab-tips" class="tab-content">
+  <h2>Советы</h2>
+
+  <div class="card">
+    <b>🚽 Горшок</b>
+    <p class="small" style="margin:8px 0 0;">
+    Признаки готовности: малыш сидит уверенно, сам показывает мокрый подгузник,
+    держится сухим 1,5–2 часа, интересуется горшком и подражает взрослым.
+    Сажай после сна и через 15–20 минут после еды. Только похвала и спокойствие —
+    никакой ругани за промахи. Если сопротивляется, сделай паузу на 2–3 недели.
+    Во время болезни приучение не начинаем. Ночью контроль формируется последним —
+    подгузник на ночь оставляют до 3–4 лет. Переход — летом или в отпуске, когда
+    проще ходить в трусиках.</p>
+  </div>
+
+  <div class="card">
+    <b>📈 Скачки роста</b>
+    <p class="small" style="margin:8px 0 0;">
+    Вокруг 18, 21 и 24 месяцев бывают скачки развития: ребёнок становится капризным,
+    цепким, хуже спит, ест хуже обычного. Это нормально и проходит за 1–2 недели.
+    Помогают: больше обнимашек, знакомые ритуалы, ранний уклад, спокойная нагрузка.
+    Физический рост часто идёт скачками: одежда может «вдруг» стать мала за пару недель.</p>
+  </div>
+
+  <div class="card">
+    <b>🦷 Зубы</b>
+    <p class="small" style="margin:8px 0 0;">
+    В 16–22 месяца лезут клыки, в 20–30 — коренные (вторые моляры). Это самые
+    болезненные. Помощь: охлаждённый (не замороженный) прорезыватель, лёгкий массаж
+    дёсен чистым пальцем, больше ласки. Можно парацетамол/ибупрофен по возрастной
+    дозе — уточни у педиатра. Тревожные признаки: температура выше 38,5 °C,
+    отказ от еды больше суток, понос — это, скорее всего, не зубы, а болезнь.</p>
+  </div>
+
+  <div class="card">
+    <b>😴 Сон</b>
+    <p class="small" style="margin:8px 0 0;">
+    В 1,5 года обычно 1 дневной сон 1,5–2,5 часа и ночной 10–11 часов.
+    Помогает короткий ритуал: купание — книжка — колыбельная — свет приглушить.
+    Укладывать лучше до сильной усталости: переутомлённый малыш засыпает хуже.</p>
+  </div>
+
+  <div class="card">
+    <b>🍎 Питание и безопасность</b>
+    <p class="small" style="margin:8px 0 0;">
+    Кусочки — мягкие. Еда сидя, без бега с едой во рту. Соль — минимально.
+    Виноград, орехи, целая морковь — только в измельчённом виде. Медикаменты
+    и бытовая химия — выше 1,5 м, на замках.</p>
+  </div>
+</div>
+
+<!-- ================= РЕЦЕПТЫ ================= -->
+<div id="tab-recipes" class="tab-content">
+  <h2>Рецепты</h2>
+  <div class="flex">
+    <button class="btn" onclick="renderRecipes(allRecipes())">Все</button>
+    <button class="btn" onclick="renderRecipes(quickRecipes())">⚡ Быстрые</button>
+    <button class="btn" onclick="renderRecipes(complexRecipes())">🕐 Сложные</button>
+    <button class="btn btn-primary" onclick="loadRandomRecipes()">🔄 Обновить</button>
+    <button class="btn" onclick="toggleSearch()">🔎 По продуктам</button>
+  </div>
+  <div id="search-box" style="display:none;">
+    <input type="text" id="search-ing" placeholder="Продукты через запятую: яблоко, творог, банан">
+    <div class="flex">
+      <button class="btn btn-primary" onclick="findByIngredients()">Найти</button>
+      <button class="btn" onclick="clearSearch()">Сбросить</button>
+    </div>
+  </div>
+  <div id="recipes-box"></div>
+
+  <h3>Добавить свой рецепт</h3>
+  <input type="text" id="own-name" placeholder="Название">
+  <select id="own-cat">
+    <option value="quick">⚡ Быстрый (до 30 мин)</option>
+    <option value="complex">🕐 Сложный</option>
+  </select>
+  <input type="text" id="own-time" placeholder="Время (например 25 мин)">
+  <input type="text" id="own-ing" placeholder="Ингредиенты через запятую">
+  <input type="text" id="own-steps" placeholder="Как готовить (через ; если несколько шагов)">
+  <button class="btn" onclick="addOwnRecipe()">Сохранить рецепт</button>
+</div>
+
+<!-- ================= ОДЕЖДА ================= -->
+<div id="tab-clothing" class="tab-content">
+  <h2>Как одеть на прогулку</h2>
+  <label>Температура за окном: <b id="temp-slide-val">+15 °C</b></label>
+  <input type="range" id="temp-slide" min="-20" max="30" value="15" style="width:100%;" oninput="showClothing()">
+  <div id="clothing-out" class="card"></div>
+
+  <h3>Размер одежды по росту</h3>
+  <div class="small">Детская одежда маркируется по росту, а не по возрасту. Сажаем ближе к верхней границе — дети растут быстро.</div>
+  <input type="number" id="height-input" placeholder="Рост, см">
+  <button class="btn btn-primary" onclick="showSize()">Определить размер</button>
+  <div id="size-out" class="card" style="display:none;"></div>
+
+  <h3>Таблица размеров</h3>
+  <table>
+    <thead><tr><th>Рост</th><th>Примерный возраст</th></tr></thead>
+    <tbody>
+      <tr><td>74</td><td>9 месяцев</td></tr>
+      <tr><td>80</td><td>12 месяцев</td></tr>
+      <tr><td>86</td><td>18 месяцев</td></tr>
+      <tr><td>92</td><td>2 года</td></tr>
+      <tr><td>98</td><td>3 года</td></tr>
+      <tr><td>104</td><td>4 года</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ================= ИГРЫ ================= -->
+<div id="tab-games" class="tab-content">
+  <h2>Игры для 1,5 лет</h2>
+  <button class="btn btn-primary" onclick="randomGames()">🔄 Обновить игры</button>
+  <div id="games-box"></div>
+
+  <h3>Мультики</h3>
+  <div class="small" style="margin-bottom:8px;">Норма: 15–20 минут в день, не перед сном. Смотреть лучше вместе и комментировать.</div>
+  <ul>
+    <li>«Тигрёнок на подсолнухе» — спокойный, короткие серии.</li>
+    <li>«Малышарики» — обучающие, про эмоции и предметы.</li>
+    <li>«Кукутики» — песни и простые сюжеты.</li>
+    <li>«Синий трактор» — машинки и песни.</li>
+    <li>«Спокойной ночи, малыши!» — классика перед дневным укладом.</li>
+  </ul>
+</div>
+
+<!-- ================= НАСТРОЙКИ ================= -->
+<div id="tab-settings" class="tab-content">
+  <h2>Настройки</h2>
+  <input type="text" id="set-name" placeholder="Имя ребёнка">
+  <input type="date" id="set-dob">
+  <button class="btn btn-primary" onclick="saveSettings()">Сохранить</button>
+  <div id="set-msg" class="small" style="margin-top:6px;"></div>
+
+  <h3>Резервная копия</h3>
+  <div class="small">Копия — это текст со всеми записями. Сохрани его в заметки или отправь себе в мессенджер.</div>
+  <button class="btn" onclick="exportBackup()">📥 Сохранить копию в файл</button>
+  <button class="btn" onclick="copyBackup()">📋 Скопировать копию</button>
+  <textarea id="backup-area" rows="4" placeholder="Вставь сюда текст копии и нажми «Загрузить копию»"></textarea>
+  <button class="btn" onclick="importBackup()">📤 Загрузить копию</button>
+
+  <h3>Опасная зона</h3>
+  <button class="btn" style="border:1px solid #ef5350;" onclick="wipeAll()">🗑 Удалить все данные</button>
+</div>
+
+<footer class="footer">Для Екатерины ❤️</footer>
+
+<script>
+/* ---------- хранилище ---------- */
+function sget(k, d) {
+  try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }
+  catch (e) { return d; }
+}
+function sset(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+
+var entries = sget('diary_entries', []);
+var routine = sget('diary_routine', [
+  { t: '07:00', x: 'Подъём, умывание' },
+  { t: '07:30', x: 'Завтрак' },
+  { t: '08:00', x: 'Игры' },
+  { t: '09:30', x: 'Прогулка' },
+  { t: '11:30', x: 'Обед' },
+  { t: '12:00', x: 'Дневной сон' },
+  { t: '14:30', x: 'Подъём, полдник' },
+  { t: '16:00', x: 'Игры и развивашки' },
+  { t: '17:00', x: 'Прогулка' },
+  { t: '18:30', x: 'Ужин' },
+  { t: '19:30', x: 'Купание' },
+  { t: '20:00', x: 'Сказка и ночной сон' }
+]);
+var vaccines = sget('diary_vaccines', {});
+var temps = sget('diary_temps', []);
+var hwList = sget('diary_hw', []);
+var menuToday = sget('diary_menu', {});
+var ownRecipes = sget('diary_ownRecipes', []);
+var sleepActive = sget('diary_sleepActive', null);
+var routineDone = sget('diary_routineDone', {});
+
+/* ---------- даты ---------- */
+function dstr(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function tstr(d) {
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+function today() { return dstr(new Date()); }
+
+/* ---------- вкладки ---------- */
+function switchTab(id) {
+  var cons = document.querySelectorAll('.tab-content');
+  for (var i = 0; i < cons.length; i++) cons[i].classList.remove('active');
+  var tabs = document.querySelectorAll('.tab');
+  for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('active');
+  document.getElementById('tab-' + id).classList.add('active');
+  var btns = document.querySelectorAll('.tab[data-tab="' + id + '"]');
+  if (btns.length) btns[0].classList.add('active');
+  if (id === 'stats') buildStats();
+}
+
+/* ---------- день ---------- */
+var evIcons = {
+  feeding: '🍼', diaper: '🧷', sleep: '😴', walk: '🚶', bath: '🛁',
+  med: '💊', note: '📝', mood: '😊'
+};
+var moodEmoji = { happy: '😊', calm: '🙂', sad: '😢', sleepy: '😴', sick: '🤒', angry: '😠' };
+var moodName = { happy: 'радость', calm: 'спокойствие', sad: 'грусть', sleepy: 'сонность', sick: 'недомогание', angry: 'капризы' };
+
+function addEvent(type, data) {
+  entries.push({ type: type, data: data, date: today(), time: tstr(new Date()) });
+  sset('diary_entries', entries);
+  renderEntries();
+}
+
+function addFeeding() {
+  var what = prompt('Что ел? (грудь / смесь / каша / пюре / сам ест…)', '');
+  if (what === null) return;
+  addEvent('feeding', { text: what || 'кормление' });
+}
+
+function addDiaperPee() { addEvent('diaper', { kind: 'Пописал' }); }
+
+function addDiaperPoop() {
+  var color = prompt('Цвет стула:\n1 — жёлтый\n2 — коричневый\n3 — зеленоватый\n4 — чёрный\n5 — с прожилками крови', '1');
+  if (color === null) return;
+  var cons = prompt('Консистенция:\n1 — кашеобразная\n2 — жидкая\n3 — твёрдая\n4 — пенистая', '1');
+  if (cons === null) return;
+  var colors = { '1': 'жёлтый', '2': 'коричневый', '3': 'зеленоватый', '4': 'чёрный', '5': 'с кровью' };
+  var cons2 = { '1': 'кашеобразная', '2': 'жидкая', '3': 'твёрдая', '4': 'пенистая' };
+  var c = colors[color] || color;
+  var k = cons2[cons] || cons;
+  if (color === '5') c = c + ' ⚠️ покажи педиатру, если повторится';
+  addEvent('diaper', { kind: 'Покакал', color: c, consistency: k });
+}
+
+function addSimple(type) { addEvent(type, {}); }
+
+function addMed() {
+  var name = prompt('Какое лекарство и доза?', '');
+  if (name === null) return;
+  addEvent('med', { text: name });
+}
+
+function addNote() {
+  var text = prompt('Заметка:', '');
+  if (text === null) return;
+  addEvent('note', { text: text });
+}
+
+function deleteEntry(i) {
+  entries.splice(i, 1);
+  sset('diary_entries', entries);
+  renderEntries();
+  updateSleepBtn();
+}
+
+function entryText(e) {
+  if (e.type === 'feeding') return 'Кормление: ' + (e.data.text || '');
+  if (e.type === 'diaper') {
+    var s = e.data.kind;
+    if (e.data.color) s += ', цвет: ' + e.data.color;
+    if (e.data.consistency) s += ', консистенция: ' + e.data.consistency;
+    return s;
+  }
+  if (e.type === 'sleep') return e.data.end ? ('Сон ' + e.data.minutes + ' мин') : 'Сон начался';
+  if (e.type === 'walk') return 'Прогулка';
+  if (e.type === 'bath') return 'Купание';
+  if (e.type === 'med') return 'Лекарство: ' + (e.data.text || '');
+  if (e.type === 'note') return 'Заметка: ' + (e.data.text || '');
+  if (e.type === 'mood') return 'Настроение: ' + (moodEmoji[e.data.mood] || '') + ' ' + (moodName[e.data.mood] || '');
+  return e.type;
+}
+
+function renderEntries() {
+  var t = today();
+  var todayBox = document.getElementById('today-list');
+  var allBox = document.getElementById('all-entries');
+  var th = '';
+  var ah = '';
+  var rev = entries.slice().reverse();
+  for (var i = 0; i < rev.length; i++) {
+    var e = rev[i];
+    var idx = entries.length - 1 - i;
+    var row = '<div class="entry"><span>' + (evIcons[e.type] || '•') + '</span><span>' +
+      e.time + ' — ' + entryText(e) + '</span><span class="del" onclick="deleteEntry(' + idx + ')">✕</span></div>';
+    if (e.date === t) th += row; else ah += row;
+  }
+  todayBox.innerHTML = th || '<div class="small">Пока пусто. Нажми любую кнопку выше 🙂</div>';
+  allBox.innerHTML = ah || '<div class="small">Старых записей нет.</div>';
+  updateLastFeeding();
+  updateSleepStatus();
+}
+
+function updateLastFeeding() {
+  var last = null;
+  for (var i = entries.length - 1; i >= 0; i--) {
+    if (entries[i].type === 'feeding') { last = entries[i]; break; }
+  }
+  var el = document.getElementById('last-feeding');
+  if (!last) { el.textContent = ''; return; }
+  var diff = Math.round((Date.now() - new Date(last.date + 'T' + last.time + ':00').getTime()) / 60000);
+  var h = Math.floor(diff / 60), m = diff % 60;
+  el.textContent = '🍼 Последнее кормление: ' + last.time + (h > 0 ? ', ' + h + ' ч ' + m + ' мин назад' : ', ' + m + ' мин назад');
+}
+
+/* ---------- сон ---------- */
+function toggleSleep() {
+  if (!sleepActive) {
+    sleepActive = new Date().toISOString();
+    sset('diary_sleepActive', sleepActive);
+    addEvent('sleep', {});
+  } else {
+    var start = new Date(sleepActive);
+    var minutes = Math.round((Date.now() - start.getTime()) / 60000);
+    sleepActive = null;
+    sset('diary_sleepActive', null);
+    addEvent('sleep', { end: true, minutes: minutes });
+  }
+  updateSleepBtn();
+}
+
+function updateSleepBtn() {
+  var btn = document.getElementById('sleep-btn');
+  if (sleepActive) { btn.textContent = 'Разбудить'; btn.classList.add('btn-primary'); }
+  else { btn.textContent = 'Сон'; btn.classList.remove('btn-primary'); }
+  updateSleepStatus();
+}
+
+function updateSleepStatus() {
+  var el = document.getElementById('sleep-status');
+  if (sleepActive) {
+    var start = new Date(sleepActive);
+    var mins = Math.round((Date.now() - start.getTime()) / 60000);
+    el.textContent = '😴 Сон идёт с ' + tstr(start) + ' (' + mins + ' мин)';
+  } else el.textContent = '';
+}
+
+/* ---------- настроение ---------- */
+function setMood(m) {
+  var ids = ['happy', 'calm', 'sad', 'sleepy', 'sick', 'angry'];
+  for (var i = 0; i < ids.length; i++) document.getElementById('m-' + ids[i]).classList.remove('sel');
+  document.getElementById('m-' + m).classList.add('sel');
+  addEvent('mood', { mood: m });
+  var hint = document.getElementById('mood-hint');
+  if (m === 'sad' || m === 'angry' || m === 'sick') {
+    hint.style.display = 'block';
+    hint.innerHTML = '<b>Почему так может быть:</b> в 18 месяцев идут скачки развития ' +
+      '(капризы, хуже сон, липкость) и активно режутся клыки и коренные зубы.<br><br>' +
+      '<b>Чем помочь:</b> охлаждённый (не замороженный) прорезыватель, лёгкий массаж дёсен ' +
+      'чистым пальцем, знакомый ритуал сна, больше обнимашек и ранний уклад.<br><br>' +
+      '<b>Когда это НЕ зубы:</b> температура выше 38,5 °C, отказ от еды больше суток, ' +
+      'понос — лучше показать педиатру.';
+  } else hint.style.display = 'none';
+}
+
+/* ---------- статистика ---------- */
+function barChart(id, title, values, labels, color) {
+  var max = 1;
+  for (var i = 0; i < values.length; i++) if (values[i] > max) max = values[i];
+  var h = '<h3>' + title + '</h3><div class="bchart card" style="margin:4px 0 14px;"><div class="bars">';
+  for (var j = 0; j < values.length; j++) {
+    var pct = Math.round(values[j] / max * 120);
+    h += '<div class="barcol"><div class="barval">' + (values[j] || '') + '</div>' +
+      '<div class="bar" style="height:' + pct + 'px;background:' + color + '"></div>' +
+      '<div class="barlbl">' + labels[j] + '</div></div>';
+  }
+  h += '</div></div>';
+  document.getElementById(id).innerHTML = h;
+}
+
+function buildStats() {
+  var names = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+  var dates = [], labels = [], dayKeys = [];
+  var now = new Date();
+  for (var i = 6; i >= 0; i--) {
+    var d = new Date(now.getTime() - i * 86400000);
+    dates.push(dstr(d));
+    labels.push(names[d.getDay()]);
+    dayKeys.push(dstr(d));
+  }
+  function countPerDay(fn) {
+    var out = [];
+    for (var a = 0; a < dates.length; a++) {
+      var c = 0;
+      for (var b = 0; b < entries.length; b++) if (entries[b].date === dates[a] && fn(entries[b])) c++;
+      out.push(c);
+    }
+    return out;
+  }
+  barChart('chart-sleep', '😴 Сон, минут', countPerDay(function (e) {
+    return e.type === 'sleep' && e.data.end ? e.data.minutes : 0;
+  }), labels, '#8ecae6');
+  barChart('chart-feed', '🍼 Кормлений', countPerDay(function (e) { return e.type === 'feeding'; }), labels, '#4ecdc4');
+  barChart('chart-pee', '🧷 Пописов', countPerDay(function (e) { return e.type === 'diaper' && e.data.kind === 'Пописал'; }), labels, '#95e1d3');
+  barChart('chart-poop', '🧷 Стульев', countPerDay(function (e) { return e.type === 'diaper' && e.data.kind === 'Покакал'; }), labels, '#f38181');
+  barChart('chart-walk', '🚶 Прогулок', countPerDay(function (e) { return e.type === 'walk'; }), labels, '#a29bfe');
+  barChart('chart-mood', '😊 Записей настроения', countPerDay(function (e) { return e.type === 'mood'; }), labels, '#ffc107');
+
+  var moodCount = {};
+  for (var m = 0; m < entries.length; m++) {
+    if (entries[m].type === 'mood' && dates.indexOf(entries[m].date) >= 0) {
+      var mm = entries[m].data.mood;
+      moodCount[mm] = (moodCount[mm] || 0) + 1;
+    }
+  }
+  var top = null, topN = 0;
+  for (var key in moodCount) if (moodCount[key] > topN) { top = key; topN = moodCount[key]; }
+  document.getElementById('mood-summary').innerHTML = top
+    ? 'За неделю чаще всего: ' + moodEmoji[top] + ' ' + moodName[top] + ' (' + topN + ' раз)'
+    : 'Настроение за неделю ещё не отмечали.';
+
+  var yest = dstr(new Date(now.getTime() - 86400000));
+  var hasPoop = false;
+  for (var p = 0; p < entries.length; p++) {
+    if (entries[p].type === 'diaper' && entries[p].data.kind === 'Покакал' &&
+      (entries[p].date === today() || entries[p].date === yest)) hasPoop = true;
+  }
+  var w = document.getElementById('poop-warning');
+  if (!hasPoop) { w.style.display = 'block'; w.textContent = '⚠️ Записей о стуле нет ни сегодня, ни вчера. Присмотрись к состоянию малыша.'; }
+  else w.style.display = 'none';
+
+  var rows = '<table><thead><tr><th>День</th><th>Сон, мин</th><th>Кормл.</th><th>Пописал</th><th>Стул</th><th>Прогулки</th><th>Настроение</th></tr></thead><tbody>';
+  for (var r = 0; r < dates.length; r++) {
+    var sleepM = 0, f = 0, pee = 0, poop = 0, walk = 0, moodStr = '';
+    for (var q = 0; q < entries.length; q++) {
+      var e2 = entries[q];
+      if (e2.date !== dates[r]) continue;
+      if (e2.type === 'sleep' && e2.data.end) sleepM += e2.data.minutes;
+      if (e2.type === 'feeding') f++;
+      if (e2.type === 'diaper' && e2.data.kind === 'Пописал') pee++;
+      if (e2.type === 'diaper' && e2.data.kind === 'Покакал') poop++;
+      if (e2.type === 'walk') walk++;
+      if (e2.type === 'mood') moodStr += (moodEmoji[e2.data.mood] || '');
+    }
+    rows += '<tr><td>' + labels[r] + ', ' + dates[r].slice(8) + '.' + dates[r].slice(5, 7) +
+      '</td><td>' + sleepM + '</td><td>' + f + '</td><td>' + pee + '</td><td>' + poop +
+      '</td><td>' + walk + '</td><td>' + moodStr + '</td></tr>';
+  }
+  rows += '</tbody></table>';
+  document.getElementById('stats-table').innerHTML = rows;
+}
+
+/* ---------- распорядок ---------- */
+function renderRoutine() {
+  var t = today();
+  var done = routineDone[t] || [];
+  var html = '';
+  for (var i = 0; i < routine.length; i++) {
+    var isDone = done.indexOf(i) >= 0;
+    html += '<tr><td>' + routine[i].t + '</td><td>' + routine[i].x +
+      '</td><td style="text-align:center;"><input type="checkbox" ' + (isDone ? 'checked' : '') +
+      ' onchange="toggleRoutineDone(' + i + ', this.checked)"></td>' +
+      '<td style="white-space:nowrap;"><button class="btn" style="padding:4px 8px;" onclick="editRoutineItem(' + i + ')">✏️</button>' +
+      '<button class="btn" style="padding:4px 8px;" onclick="deleteRoutineItem(' + i + ')">🗑</button></td></tr>';
+  }
+  document.getElementById('routine-body').innerHTML = html;
+  var pct = routine.length ? Math.round(done.length / routine.length * 100) : 0;
+  document.getElementById('routine-percent').textContent = 'Выполнено сегодня: ' + pct + ' %';
+}
+
+function toggleRoutineDone(i, checked) {
+  var t = today();
+  var done = routineDone[t] || [];
+  var pos = done.indexOf(i);
+  if (checked && pos < 0) done.push(i);
+  if (!checked && pos >= 0) done.splice(pos, 1);
+  routineDone[t] = done;
+  sset('diary_routineDone', routineDone);
+  renderRoutine();
+}
+
+function addRoutineItem() {
+  var tm = document.getElementById('routine-time').value.trim();
+  var tx = document.getElementById('routine-text').value.trim();
+  if (!tx) return;
+  routine.push({ t: tm || '—', x: tx });
+  sset('diary_routine', routine);
+  document.getElementById('routine-time').value = '';
+  document.getElementById('routine-text').value = '';
+  renderRoutine();
+}
+
+function editRoutineItem(i) {
+  var nt = prompt('Время:', routine[i].t);
+  if (nt === null) return;
+  var nx = prompt('Дело:', routine[i].x);
+  if (nx === null) return;
+  routine[i] = { t: nt || '—', x: nx };
+  sset('diary_routine', routine);
+  renderRoutine();
+}
+
+function deleteRoutineItem(i) {
+  routine.splice(i, 1);
+  sset('diary_routine', routine);
+  renderRoutine();
+}
+
+/* ---------- здоровье ---------- */
+var vaccineList = [
+  { n: 'Гепатит B — 1 (первые 24 часа)', k: 'hb1' },
+  { n: 'БЦЖ (3–7 дней)', k: 'bcg' },
+  { n: 'Гепатит B — 2 (1 месяц)', k: 'hb2' },
+  { n: 'Пневмококк — 1 (2 месяца)', k: 'pcv1' },
+  { n: 'АКДС + полиомиелит + Hib — 1 (3 месяца)', k: 'dtp1' },
+  { n: 'АКДС + полиомиелит + Hib — 2 (4,5 месяца)', k: 'dtp2' },
+  { n: 'Пневмококк — 2 (4,5 месяца)', k: 'pcv2' },
+  { n: 'АКДС + полиомиелит + Hib — 3 (6 месяцев)', k: 'dtp3' },
+  { n: 'Гепатит B — 3 (6 месяцев)', k: 'hb3' },
+  { n: 'Корь, краснуха, паротит (12 месяцев)', k: 'mmr' },
+  { n: 'АКДС-ревакцинация + полиомиелит (18 месяцев)', k: 'dtp18', hl: true },
+  { n: 'Полиомиелит-ревакцинация (20 месяцев)', k: 'pol20' }
+];
+
+function renderVaccines() {
+  var h = '';
+  for (var i = 0; i < vaccineList.length; i++) {
+    var v = vaccineList[i];
+    var done = vaccines[v.k] === true;
+    h += '<li class="' + (v.hl ? 'hl18' : '') + '"><label style="cursor:pointer;">' +
+      '<input type="checkbox" ' + (done ? 'checked' : '') + ' onchange="toggleVaccine(' + "'" + v.k + "'" + ', this.checked)"> ' +
+      v.n + '</label></li>';
+  }
+  document.getElementById('vaccines-list').innerHTML = '<ul>' + h + '</ul>';
+}
+
+function toggleVaccine(k, checked) {
+  vaccines[k] = checked;
+  sset('diary_vaccines', vaccines);
+}
+
+function addTemp() {
+  var v = parseFloat(document.getElementById('temp-val').value);
+  if (isNaN(v)) return;
+  temps.push({ date: today(), time: tstr(new Date()), val: v });
+  sset('diary_temps', temps);
+  document.getElementById('temp-val').value = '';
+  renderTemps();
+}
+
+function renderTemps() {
+  var h = '';
+  for (var i = temps.length - 1; i >= 0 && i > temps.length - 16; i--) {
+    var cls = temps[i].val >= 38 ? 'color:#ef5350;' : '';
+    h += '<div class="entry" style="' + cls + '">' + temps[i].date + ' ' + temps[i].time + ' — <b>' + temps[i].val + ' °C</b></div>';
+  }
+  document.getElementById('temp-list').innerHTML = h || '<div class="small">Измерений пока нет.</div>';
+  var last = temps.length ? temps[temps.length - 1].val : 0;
+  var w = document.getElementById('temp-warn');
+  if (last >= 38) {
+    w.style.display = 'block';
+    w.textContent = '⚠️ Последняя температура ' + last + ' °C. Поить чаще, раздеть, следить за состоянием. Выше 39 или вялость — звони врачу.';
+  } else w.style.display = 'none';
+}
+
+function addHW() {
+  var h = parseFloat(document.getElementById('hw-h').value);
+  var w = parseFloat(document.getElementById('hw-w').value);
+  if (isNaN(h) && isNaN(w)) return;
+  hwList.push({ date: today(), h: isNaN(h) ? null : h, w: isNaN(w) ? null : w });
+  sset('diary_hw', hwList);
+  document.getElementById('hw-h').value = '';
+  document.getElementById('hw-w').value = '';
+  renderHW();
+}
+
+function renderHW() {
+  var h = '';
+  for (var i = hwList.length - 1; i >= 0 && i > hwList.length - 11; i--) {
+    var s = hwList[i].date + ' — ';
+    if (hwList[i].h) s += hwList[i].h + ' см';
+    if (hwList[i].h && hwList[i].w) s += ', ';
+    if (hwList[i].w) s += hwList[i].w + ' кг';
+    h += '<div class="entry">' + s + '</div>';
+  }
+  document.getElementById('hw-list').innerHTML = h || '<div class="small">Пока нет измерений.</div>';
+}
+
+/* ---------- меню ---------- */
+function addMenuItem() {
+  var t = today();
+  var v = document.getElementById('menu-input').value.trim();
+  if (!v) return;
+  if (!menuToday[t]) menuToday[t] = [];
+  menuToday[t].push(v);
+  sset('diary_menu', menuToday);
+  document.getElementById('menu-input').value = '';
+  renderMenu();
+}
+
+function deleteMenuItem(i) {
+  var t = today();
+  menuToday[t].splice(i, 1);
+  sset('diary_menu', menuToday);
+  renderMenu();
+}
+
+function renderMenu() {
+  var t = today();
+  var list = menuToday[t] || [];
+  var h = '';
+  for (var i = 0; i < list.length; i++) {
+    h += '<div class="entry"><span>🍽</span><span>' + list[i] + '</span><span class="del" onclick="deleteMenuItem(' + i + ')">✕</span></div>';
+  }
+  document.getElementById('menu-list').innerHTML = h || '<div class="small">Сегодня ещё ничего не записано.</div>';
+}
+
+/* ---------- рецепты ---------- */
+var R = [
+  { n: 'Овсяная каша с яблоком', c: 'quick', m: 25, i: ['овсяные хлопья', 'яблоко', 'молоко', 'вода', 'масло сливочное'], s: 'Молоко и воду 1:1 довести до кипения; всыпать хлопья, варить 15 мин; натереть яблоко, добавить в кашу; положить кусочек масла.' },
+  { n: 'Паровой омлет', c: 'quick', m: 20, i: ['яйца', 'молоко', 'щепотка соли'], s: 'Взбить яйца с молоком и солью; вылить в форму; готовить на пару 15–20 мин.' },
+  { n: 'Фруктовый салат с йогуртом', c: 'quick', m: 10, i: ['банан', 'яблоко', 'йогурт'], s: 'Нарезать фрукты мелкими кусочками; смешать с йогуртом.' },
+  { n: 'Пюре: индейка + кабачок', c: 'quick', m: 20, i: ['филе индейки', 'кабачок', 'вода'], s: 'Отварить мясо и кабачок до мягкости; измельчить блендером; развести отваром до нужной густоты.' },
+  { n: 'Ленивые вареники', c: 'quick', m: 25, i: ['творог', 'яйцо', 'мука', 'сахар'], s: 'Смешать творог, яйцо, муку и сахар; скатать колбаску, нарезать; варить 3–5 минут после всплытия.' },
+  { n: 'Печёное яблоко', c: 'quick', m: 20, i: ['яблоко', 'мёд'], s: 'Вырезать сердцевину; положить немного мёда (после 1 года); запекать 15–20 мин при 180 °C.' },
+  { n: 'Мусс из банана и йогурта', c: 'quick', m: 5, i: ['банан', 'йогурт'], s: 'Взбить в блендере до однородности.' },
+  { n: 'Йогурт с печеньем и ягодами', c: 'quick', m: 5, i: ['йогурт', 'детское печенье', 'ягоды'], s: 'Ягоды размять; смешать с йогуртом; раскрошить печенье сверху.' },
+  { n: 'Творог с грушей', c: 'quick', m: 5, i: ['творог', 'груша'], s: 'Грушу очистить и натереть; смешать с творогом.' },
+  { n: 'Смузи: банан + йогурт + овсянка', c: 'quick', m: 5, i: ['банан', 'йогурт', 'овсяные хлопья'], s: 'Все ингредиенты взбить в блендере.' },
+  { n: 'Молочная лапша', c: 'quick', m: 20, i: ['лапша', 'молоко', 'вода', 'масло сливочное'], s: 'Варить лапшу в смеси молока и воды; добавить немного масла.' },
+  { n: 'Овощное пюре: брокколи + картофель', c: 'quick', m: 25, i: ['брокколи', 'картофель', 'вода'], s: 'Отварить овощи до мягкости; измельчить блендером; развести отваром.' },
+  { n: 'Каша «Дружба» (рис + пшено)', c: 'quick', m: 30, i: ['рис', 'пшено', 'молоко', 'масло сливочное'], s: 'Промыть крупы; варить в воде до полуготовности; добавить молоко и варить ещё 15 мин; положить масло.' },
+  { n: 'Рисовая каша с тыквой', c: 'quick', m: 30, i: ['рис', 'тыква', 'молоко', 'масло сливочное'], s: 'Тыкву нарезать и отварить; добавить промытый рис и молоко; варить до готовности; добавить масло.' },
+  { n: 'Омлет с овощами на пару', c: 'quick', m: 25, i: ['яйца', 'молоко', 'кабачок', 'помидор'], s: 'Овощи нарезать мелко; взбить яйца с молоком; готовить в форме на пару 20 мин.' },
+  { n: 'Блинчики с творогом', c: 'quick', m: 30, i: ['мука', 'молоко', 'яйцо', 'творог'], s: 'Замесить жидкое тесто; испечь тонкие блины на сухой сковороде; намазать творогом и свернуть.' },
+  { n: 'Творожная запеканка', c: 'complex', m: 45, i: ['творог', 'яйцо', 'манка', 'изюм'], s: 'Творог протереть; добавить яйцо, манку и изюм; выложить в форму; запекать при 180 °C около 30 мин.' },
+  { n: 'Тыквенный суп-пюре', c: 'complex', m: 50, i: ['тыква', 'картофель', 'лук', 'сливки'], s: 'Овощи нарезать; припустить с каплей масла; варить 30 мин; измельчить блендером; влить сливки.' },
+  { n: 'Фрикадельки из индейки + гречка', c: 'complex', m: 40, i: ['фарш индейки', 'хлеб', 'молоко', 'лук', 'гречка'], s: 'Хлеб замочить в молоке; смешать с фаршем и тёртым луком; скатать шарики; готовить на пару; гречку отварить отдельно.' },
+  { n: 'Рыбные котлеты на пару', c: 'complex', m: 35, i: ['филе трески', 'хлеб', 'молоко', 'лук'], s: 'Хлеб замочить; рыбу и лук измельчить; смешать с хлебом; сформировать котлеты; готовить на пару 20 мин.' },
+  { n: 'Сырники с морковью', c: 'complex', m: 40, i: ['творог', 'морковь', 'мука', 'яйцо'], s: 'Морковь натереть и потушить; смешать с творогом, яйцом и мукой; сформировать сырники; запечь или потушить под крышкой.' },
+  { n: 'Запечённые овощи с курицей', c: 'complex', m: 50, i: ['куриное филе', 'кабачок', 'морковь', 'масло растительное'], s: 'Всё нарезать; слегка смазать маслом; запекать при 180 °C 35–40 мин; проверить мягкость.' },
+  { n: 'Овощное рагу', c: 'complex', m: 45, i: ['кабачок', 'морковь', 'картофель', 'масло растительное'], s: 'Овощи нарезать; тушить на слабом огне с каплей воды и масла 35–40 мин.' },
+  { n: 'Суфле из трески с картофелем', c: 'complex', m: 40, i: ['треска', 'картофель', 'яйцо', 'молоко'], s: 'Отварить картофель, сделать пюре; рыбу приготовить на пару и измельчить; смешать с яйцом; запекать 20 мин.' },
+  { n: 'Тефтели в овощном соусе', c: 'complex', m: 45, i: ['фарш индейки', 'рис', 'кабачок', 'помидор'], s: 'Смешать фарш с отварным рисом; скатать тефтели; потушить в соусе из тёртого кабачка и очищенного томата 30 мин.' },
+  { n: 'Паровая котлета + картофельное пюре', c: 'complex', m: 40, i: ['куриное филе', 'хлеб', 'молоко', 'картофель'], s: 'Фарш смешать с размоченным хлебом; готовить на пару; картофель отварить и размять с молоком.' },
+  { n: 'Запеканка из кабачков и сыра', c: 'complex', m: 40, i: ['кабачок', 'сыр', 'яйцо', 'мука'], s: 'Кабачок натереть и отжать; смешать с яйцом, мукой и тёртым сыром; запекать 30 мин при 180 °C.' },
+  { n: 'Запечённые яблоки с творогом', c: 'complex', m: 35, i: ['яблоко', 'творог', 'мёд'], s: 'Вырезать сердцевину; наполнить творогом с мёдом; запекать 20–25 мин.' },
+  { n: 'Детский суп с фрикадельками', c: 'complex', m: 50, i: ['картофель', 'морковь', 'лук', 'фарш', 'лапша'], s: 'Сварить овощной бульон; опустить маленькие фрикадельки; добавить лапшу и варить до готовности.' },
+  { n: 'Паровой пудинг с яблоком', c: 'complex', m: 35, i: ['манка', 'молоко', 'яйцо', 'яблоко'], s: 'Манку залить молоком, дать набухнуть; добавить желток и тёртое яблоко; готовить на пару 25–30 мин.' },
+  { n: 'Биточки из курицы с тыквой', c: 'complex', m: 40, i: ['куриное филе', 'тыква', 'хлеб', 'молоко'], s: 'Курицу и тыкву измельчить; добавить размоченный хлеб; сформировать биточки; готовить на пару или запечь.' },
+  { n: 'Фрикадельки с макаронами', c: 'complex', m: 40, i: ['фарш', 'макароны-малютки', 'вода'], s: 'Сформировать маленькие фрикадельки; варить вместе с макаронами в бульоне 15–20 мин.' },
+  { n: 'Запеканка из риса и творога', c: 'complex', m: 50, i: ['рис', 'творог', 'яйцо', 'сахар'], s: 'Смешать отварной рис, творог и яйцо; выложить в форму; запекать при 180 °C около 30 мин.' },
+  { n: 'Суп-пюре из цветной капусты', c: 'complex', m: 45, i: ['цветная капуста', 'картофель', 'сливки'], s: 'Овощи отварить до мягкости; измельчить блендером; влить немного сливок.' }
+];
+
+function allRecipes() { return R.concat(ownRecipes); }
+function quickRecipes() {
+  return allRecipes().filter(function (r) { return r.c === 'quick'; });
+}
+function complexRecipes() {
+  return allRecipes().filter(function (r) { return r.c === 'complex'; });
+}
+
+function recipeCard(r, own) {
+  return '<div class="recipe-card card"><h3>' + r.n +
+    (own ? ' <span class="small">(свой)</span>' : '') + '</h3>' +
+    '<div class="small">' + r.m + ' мин • ' + (r.c === 'quick' ? '⚡ быстро' : '🕐 сложнее') + '</div>' +
+    '<p style="margin:8px 0 4px;"><b>Ингредиенты:</b> ' + r.i.join(', ') + '</p>' +
+    '<p style="margin:0;"><b>Как готовить:</b> ' + r.s + '</p>' +
+    (own ? '<button class="btn" style="margin-top:8px; padding:4px 10px;" onclick="deleteOwnRecipe(' + "'" + r.id + "'" + ')">🗑 Удалить</button>' : '') +
+    '</div>';
+}
+
+function renderRecipes(list) {
+  var box = document.getElementById('recipes-box');
+  if (!list.length) { box.innerHTML = '<div class="small">Ничего не найдено. Попробуй другие продукты.</div>'; return; }
+  var h = '';
+  for (var i = 0; i < list.length; i++) h += recipeCard(list[i], !!list[i].id);
+  box.innerHTML = h;
+}
+
+function loadRandomRecipes() {
+  var list = allRecipes();
+  var picked = [];
+  while (picked.length < 3 && picked.length < list.length) {
+    var r = list[Math.floor(Math.random() * list.length)];
+    if (picked.indexOf(r) < 0) picked.push(r);
+  }
+  renderRecipes(picked);
+}
+
+function toggleSearch() {
+  var b = document.getElementById('search-box');
+  b.style.display = b.style.display === 'none' ? 'block' : 'none';
+}
+
+function findByIngredients() {
+  var raw = document.getElementById('search-ing').value.toLowerCase();
+  var wants = raw.split(',').map(function (s) { return s.trim(); }).filter(function (s) { return s; });
+  if (!wants.length) { renderRecipes(allRecipes()); return; }
+  var scored = [];
+  var list = allRecipes();
+  for (var i = 0; i < list.length; i++) {
+    var score = 0;
+    for (var w = 0; w < wants.length; w++) {
+      for (var j = 0; j < list[i].i.length; j++) {
+        var ing = list[i].i[j].toLowerCase();
+        if (ing.indexOf(wants[w]) >= 0 || wants[w].indexOf(ing) >= 0) { score++; break; }
+      }
+    }
+    if (score > 0) scored.push({ r: list[i], s: score });
+  }
+  scored.sort(function (a, b) { return b.s - a.s; });
+  renderRecipes(scored.map(function (x) { return x.r; }));
+}
+
+function clearSearch() {
+  document.getElementById('search-ing').value = '';
+  renderRecipes(allRecipes());
+}
+
+function addOwnRecipe() {
+  var n = document.getElementById('own-name').value.trim();
+  if (!n) { alert('Введи название рецепта'); return; }
+  var r = {
+    id: 'own' + Date.now(),
+    n: n,
+    c: document.getElementById('own-cat').value,
+    m: parseInt((document.getElementById('own-time').value.match(/\d+/) || ['30'])[0], 10) || 30,
+    i: document.getElementById('own-ing').value.split(',').map(function (s) { return s.trim(); }).filter(function (s) { return s; }),
+    s: document.getElementById('own-steps').value.trim() || 'Способ приготовления не описан.'
+  };
+  ownRecipes.push(r);
+  sset('diary_ownRecipes', ownRecipes);
+  document.getElementById('own-name').value = '';
+  document.getElementById('own-ing').value = '';
+  document.getElementById('own-steps').value = '';
+  renderRecipes(allRecipes());
+}
+
+function deleteOwnRecipe(id) {
+  ownRecipes = ownRecipes.filter(function (r) { return r.id !== id; });
+  sset('diary_ownRecipes', ownRecipes);
+  renderRecipes(allRecipes());
+}
+
+/* ---------- одежда ---------- */
+function showClothing() {
+  var t = parseInt(document.getElementById('temp-slide').value, 10);
+  document.getElementById('temp-slide-val').textContent = (t > 0 ? '+' : '') + t + ' °C';
+  var list;
+  if (t >= 22) list = 'Лёгкая футболка, шорты, панама от солнца. Обувь с открытыми пятками — только на мягкой площадке.';
+  else if (t >= 17) list = 'Футболка + тонкие брюки или колготки. Лёгкая куртка на случай ветра. Панама.';
+  else if (t >= 10) list = 'Футболка + кофта + плотные брюки + лёгкая шапка. Куртка-демисезонка.';
+  else if (t >= 0) list = 'Термобельё или колготки + кофта + утеплённый комбинезон. Шапка, варежки, шарф-труба.';
+  else if (t >= -10) list = 'Зимний комбинезон + тёплая шапка + шарф + варежки на резинке + тёплые сапожки.';
+  else list = 'Очень тёплый комбинезон, шапка-ушанка, двойные варежки, тёплые носки. Гуляем коротко и следим за щёчками.';
+  document.getElementById('clothing-out').innerHTML = list;
+}
+
+function showSize() {
+  var h = parseInt(document.getElementById('height-input').value, 10);
+  var out = document.getElementById('size-out');
+  if (isNaN(h) || h < 40 || h > 160) { out.style.display = 'block'; out.textContent = 'Введи рост в см, например 84.'; return; }
+  var sizes = [68, 74, 80, 86, 92, 98, 104, 110, 116];
+  var best = sizes[0];
+  for (var i = 0; i < sizes.length; i++) if (h <= sizes[i] + 2) { best = sizes[i]; break; }
+  if (h > sizes[sizes.length - 1] + 2) best = sizes[sizes.length - 1];
+  var age = { 68: '6–9 мес', 74: '9–12 мес', 80: '12–18 мес', 86: '18 мес–2 года', 92: '2 года', 98: '3 года', 104: '4 года', 110: '5 лет', 116: '6 лет' };
+  out.style.display = 'block';
+  out.innerHTML = 'Рост ' + h + ' см → <b>размер ' + best + '</b> (примерно ' + age[best] +
+    ').<br><span class="small">Бери с запасом +1 размер, если вещь на сезон вперёд.</span>';
+}
+
+/* ---------- игры ---------- */
+var games = [
+  'Собери пирамидку по размеру колец',
+  'Башня из кубиков — построить и уронить (весело!)',
+  'Прятать игрушку под платком и искать',
+  '«Кто как говорит?» — корова, собака, кошка',
+  '«Где глазки? Где ушки?» — показывать на себе',
+  'Рисовать пальчиковыми красками или крупными мелками',
+  'Возить машинку и нагружать её кубиками',
+  'Мяч: катать друг другу сидя на полу',
+  'Перекладывать крупные предметы (макароны-ракушки) в баночку',
+  'Книжки с крупными картинками — называть, что нарисовано',
+  'Танцы под музыку — повторять движения',
+  'Сортировка: сложить ложки отдельно, кубики отдельно'
+];
+function randomGames() {
+  var g = games.slice();
+  g.sort(function () { return Math.random() - 0.5; });
+  var h = '';
+  for (var i = 0; i < 4 && i < g.length; i++) {
+    h += '<div class="entry"><span>🎲</span><span>' + g[i] + '</span></div>';
+  }
+  document.getElementById('games-box').innerHTML = h;
+}
+
+/* ---------- настройки ---------- */
+function applySettings() {
+  var st = sget('diary_settings', {});
+  var name = st.name || 'Саша';
+  var title = 'Дневник для ' + (st.mom || 'Екатерины');
+  document.getElementById('app-title').textContent = title;
+  var info = name;
+  if (st.dob) {
+    var dob = new Date(st.dob);
+    var now = new Date();
+    var months = (now.getFullYear() - dob.getFullYear()) * 12 + (now.getMonth() - dob.getMonth());
+    if (now.getDate() < dob.getDate()) months--;
+    if (months >= 0) {
+      var y = Math.floor(months / 12), m2 = months % 12;
+      info = name + ', ' + (y ? y + ' ' + plural(y, 'год', 'года', 'лет') + ' ' : '') + m2 + ' ' + plural(m2, 'месяц', 'месяца', 'месяцев');
+    }
+  }
+  document.getElementById('child-info').textContent = info;
+}
+function plural(n, a, b, c) {
+  var m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return a;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return b;
+  return c;
+}
+
+function saveSettings() {
+  var st = {
+    name: document.getElementById('set-name').value.trim() || 'Саша',
+    dob: document.getElementById('set-dob').value || ''
+  };
+  sset('diary_settings', st);
+  document.getElementById('set-msg').textContent = 'Сохранено ✓';
+  applySettings();
+}
+
+function backupObj() {
+  return {
+    v: 2, made: new Date().toISOString(),
+    diary_entries: entries,
+    diary_routine: routine,
+    diary_vaccines: vaccines,
+    diary_temps: temps,
+    diary_hw: hwList,
+    diary_menu: menuToday,
+    diary_ownRecipes: ownRecipes,
+    diary_settings: sget('diary_settings', {}),
+    diary_sleepActive: sleepActive
+  };
+}
+
+function exportBackup() {
+  var text = JSON.stringify(backupObj());
+  document.getElementById('backup-area').value = text;
+  var blob = new Blob([text], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'diary_backup_' + today() + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  document.getElementById('set-msg').textContent = 'Копия в файле и в поле ниже ✓';
+}
+
+function copyBackup() {
+  var text = JSON.stringify(backupObj());
+  document.getElementById('backup-area').value = text;
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () {
+    document.getElementById('set-msg').textContent = 'Скопировано в буфер ✓';
+  });
+  else document.getElementById('set-msg').textContent = 'Копия в поле ниже — выдели и скопируй вручную.';
+}
+
+function importBackup() {
+  try {
+    var data = JSON.parse(document.getElementById('backup-area').value);
+    if (!data.diary_entries) throw new Error('bad');
+    sset('diary_entries', data.diary_entries || []);
+    sset('diary_routine', data.diary_routine || []);
+    sset('diary_vaccines', data.diary_vaccines || {});
+    sset('diary_temps', data.diary_temps || []);
+    sset('diary_hw', data.diary_hw || []);
+    sset('diary_menu', data.diary_menu || {});
+    sset('diary_ownRecipes', data.diary_ownRecipes || []);
+    if (data.diary_settings) sset('diary_settings', data.diary_settings);
+    alert('Копия загружена! Обновляю данные…');
+    location.reload();
+  } catch (e) {
+    alert('Не получилось прочитать копию. Проверь, что вставлен полный текст без изменений.');
+  }
+}
+
+function wipeAll() {
+  if (!confirm('Точно удалить ВСЕ записи? Это нельзя отменить. Сначала сохрани копию!')) return;
+  var keys = ['diary_entries', 'diary_routine', 'diary_vaccines', 'diary_temps', 'diary_hw', 'diary_menu', 'diary_ownRecipes', 'diary_settings', 'diary_sleepActive', 'diary_routineDone'];
+  for (var i = 0; i < keys.length; i++) localStorage.removeItem(keys[i]);
+  location.reload();
+}
+
+/* ---------- запуск ---------- */
+renderEntries();
+updateSleepBtn();
+renderRoutine();
+renderVaccines();
+renderTemps();
+renderHW();
+renderMenu();
+showClothing();
+randomGames();
+renderRecipes(loadRandomRecipesDefault());
+function loadRandomRecipesDefault() {
+  var list = allRecipes();
+  var picked = [];
+  while (picked.length < 3 && picked.length < list.length) {
+    var r = list[Math.floor(Math.random() * list.length)];
+    if (picked.indexOf(r) < 0) picked.push(r);
+  }
+  return picked;
+}
+applySettings();
+var st2 = sget('diary_settings', {});
+if (st2.name) document.getElementById('set-name').value = st2.name;
+if (st2.dob) document.getElementById('set-dob').value = st2.dob;
+</script>
+</body>
+</html>
